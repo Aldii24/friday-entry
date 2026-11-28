@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f9f4" />
+    <meta
+      name="description"
+      content="The Black Friday PC game price index. Compare US store prices against their tracked lows, find deals and save a shortlist offline."
+    />
+    <title>Dropframe — Black Friday PC game deals</title>
+    <link rel="icon" href="mark.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="prices.js"></script>
+    <script defer src="compare-prices.js"></script>
+    <script defer src="render-deals.js"></script>
+    <script defer src="price-report.js"></script>
+    <script defer src="finder.js"></script>
+  </head>
+  <body>
+    <a href="#index" class="skip">Skip to deals</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="#" aria-label="Dropframe home"
+          ><span class="brand-mark"></span>DROPFRAME</a
+        >
+        <nav aria-label="Main navigation">
+          <button id="browse" aria-current="page">Deal index</button>
+          <button id="saved">
+            <span class="ui-icon" data-icon="bookmark"></span>Saved <b id="saved-count">0</b>
+          </button>
+          <button id="guide" class="guide-link">Price guide</button>
+        </nav>
+        <span class="edition"><i></i> BLACK FRIDAY <strong>2026</strong></span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="spotlight" aria-label="Featured deals"></section>
+      <section id="index" aria-labelledby="index-heading">
+        <div class="index-heading">
+          <div>
+            <div class="kicker"><span class="signal"></span> US / PC GAMES</div>
+            <h1 id="index-heading">The deal index<span>.</span></h1>
+          </div>
+          <div id="edition-counts" class="edition-counts"></div>
+        </div>
+        <form class="filters" id="filter-form" role="search">
+          <label class="searchbox"
+            ><span data-icon="search"></span><span class="sr">Search games or stores</span
+            ><input
+              id="query"
+              type="search"
+              placeholder="Search games or stores…"
+              autocomplete="off"
+            /><kbd>/</kbd></label
+          >
+          <label class="filter-select"
+            ><span>Category</span
+            ><select id="category" aria-label="Category">
+              <option value="">All genres</option>
+            </select></label
+          >
+          <label class="filter-select"
+            ><span>Store</span
+            ><select id="store" aria-label="Store">
+              <option value="">All stores</option>
+            </select></label
+          >
+          <label class="filter-select"
+            ><span>Discount</span
+            ><select id="discount" aria-label="Minimum discount">
+              <option value="">Any discount</option>
+              <option value="25">25% or more</option>
+              <option value="50">50% or more</option>
+              <option value="75">75% or more</option>
+              <option value="90">90% or more</option>
+              <option value="100">100% off</option>
+            </select></label
+          >
+        </form>
+        <div class="tools">
+          <div id="quick" class="quick" aria-label="Deal shortcuts">
+            <button data-quick="" aria-pressed="true">All deals</button
+            ><button data-quick="low" aria-pressed="false">
+              <span data-icon="low"></span>At tracked low</button
+            ><button data-quick="ten" aria-pressed="false">Under $10</button>
+          </div>
+          <div class="ordering">
+            <label class="sort"
+              ><span data-icon="sort"></span><span class="sr">Sort results</span
+              ><select id="order">
+                <option value="">Best value</option>
+                <option value="price">Lowest price</option>
+                <option value="cut">Biggest discount</option>
+                <option value="name">Title A–Z</option>
+              </select></label
+            >
+            <div class="switcher" aria-label="Results layout">
+              <button id="cards" aria-label="Card view" aria-pressed="true">
+                <span data-icon="grid"></span></button
+              ><button id="list" aria-label="List view" aria-pressed="false">
+                <span data-icon="list"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="results-meta">
+          <span id="result-count" role="status" aria-live="polite"></span
+          ><button id="reset" hidden>Reset filters ×</button
+          ><span class="read-date">28 NOV 2026 · USD</span>
+        </div>
+        <div id="results" class="results"></div>
+        <button id="more" class="more" hidden>Show more games ↓</button>
+      </section>
+      <noscript>Enable JavaScript to search the locally stored game prices.</noscript>
+    </main>
+    <footer class="wrap">
+      <a class="brand small" href="#"><span class="brand-mark"></span>DROPFRAME</a
+      ><span>US prices · Before tax · Black Friday 2026</span
+      ><button id="footer-guide">How prices are checked ↗</button>
+    </footer>
+    <dialog id="report" aria-labelledby="report-title"><article id="report-body"></article></dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
