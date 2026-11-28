@@ -1,112 +1,113 @@
-const PRICE_SNAPSHOT = [
-[3480,"Peggle Deluxe","Casual","peggle-deluxe",[99,"2017-02-20",[99,99,99,99,99,99]],[[0,99,499,"3480/","15:59","",0]]],
-[17470,"Dead Space (2008)","Horror","dead-space-2008",[0,"2014-03-27",[799,799,799,799,799,799]],[[0,799,1999,"17470/","15:59","",0],[1,799,1999,"dead_space","15:59","",0]]],
-[19680,"Alice: Madness Returns","Action","alice-madness-returns",[99,"2024-03-07",[199,199,249,249,249,199]],[[0,199,999,"19680/","15:59","",0]]],
-[22330,"The Elder Scrolls IV: Oblivion Game of the Year Edition (2009)","RPG","the-elder-scrolls-iv-oblivion-game-of-the-year-edition-2009",[217,"2023-11-24",[323,323,323,323,323,262]],[[0,299,1499,"22330/","15:59","",0]]],
-[22370,"Fallout 3: Game of the Year Edition","RPG","fallout-3-game-of-the-year-edition",[0,"2022-10-20",[568,568,568,568,499,439]],[[0,499,1999,"22370/","15:59","",0]]],
-[22380,"Fallout: New Vegas","RPG",null,null,[[0,249,999,"22380/","15:59","",0]]],
-[35140,"Batman: Arkham Asylum Game of the Year Edition","Action","batman-arkham-asylum-game-of-the-year-edition",[50,"2019-09-20",[236,163,163,240,236,235]],[[0,299,1999,"35140/","15:59","",0]]],
-[49520,"Borderlands 2","RPG","borderlands-2",[0,"2025-06-05",[254,289,285,289,289,189]],[[0,599,3999,"49520/","15:59","",0]]],
-[200260,"Batman: Arkham City - Game of the Year Edition","Action","batman-arkham-city-game-of-the-year-edition",[176,"2015-02-13",[316,221,221,320,316,295]],[[0,399,1999,"200260/","15:59","",0]]],
-[205100,"Dishonored","Action",null,null,[[0,249,999,"205100/","15:59","",0]]],
-[208650,"Batman: Arkham Knight","Action","batman-arkham-knight",[199,"2024-06-27",[316,316,339,320,316,316]],[[0,399,1999,"208650/","15:59","",0]]],
-[209000,"Batman: Arkham Origins","Action","batman-arkham-origins",[141,"2015-02-13",[316,316,339,320,316,200]],[[0,399,1999,"209000/","15:59","",0]]],
-[213610,"Sonic Adventure 2","Platformer","sonic-adventure-2",[123,"2015-02-16",[446,455,444,445,445,420]],[[0,499,999,"213610/","15:59","",0],[3,499,999,"7486/Sonic-Adventure-2/","16:02","2026-12-03T17:00Z",1]]],
-[219150,"Hotline Miami","Action","hotline-miami",[75,"2014-12-21",[99,99,199,199,199,199]],[[0,199,999,"219150/","15:59","",0],[1,199,999,"hotline_miami","15:59","",0]]],
-[223470,"POSTAL 2","Action","postal-2",[74,"2022-11-27",[90,90,90,90,75,89]],[[0,999,999,"223470/","15:59","",0],[1,99,999,"postal_2","15:59","",0]]],
-[233150,"LUFTRAUSERS","Action","luftrausers",[0,"2026-09-10",[99,99,139,0,183,183]],[[0,199,999,"233150/","15:59","",0],[1,199,999,"luftrausers","15:59","",0],[2,199,999,"luftrausers-51e5e9","15:59","2026-12-01T15:00:00.000Z",0]]],
-[236850,"Europa Universalis IV","Strategy","europa-universalis-iv",[0,"2020-10-20",[499,397,490,449,400,400]],[[0,1199,5999,"236850/","15:59","",0],[1,499,4999,"europa_universalis_iv","15:59","",0]]],
-[255710,"Cities: Skylines","Simulation","cities-skylines",[0,"2020-03-26",[788,753,749,788,869,761]],[[0,899,2999,"255710/","15:59","",0]]],
-[264710,"Subnautica","Adventure","subnautica",[0,"2018-12-14",[749,749,749,749,749,749]],[[0,2999,2999,"264710/","15:59","",0],[3,1199,2999,"12827/Subnautica/","16:02","2026-12-05T00:00Z",1]]],
-[268500,"XCOM 2","Strategy","xcom-2",[0,"2021-12-09",[255,258,259,255,232,232]],[[0,1999,1999,"268500/","15:59","",0],[1,299,1999,"xcom_2","15:59","",0]]],
-[268910,"Cuphead","Platformer","cuphead",[1199,"2018-07-27",[1199,1399,1399,1399,1399,1399]],[[0,1399,1999,"268910/","15:59","",0],[1,1399,1999,"cuphead","15:59","",0]]],
-[274170,"Hotline Miami 2: Wrong Number","Action","hotline-miami-2-wrong-number",[199,"2025-02-14",[224,224,224,224,224,224]],[[0,224,1499,"274170/","15:59","",0]]],
-[287390,"METRO Last Light Redux","Action","metro-last-light-redux",[0,"2021-02-04",[99,99,199,199,199,199]],[[0,1999,1999,"287390/","15:59","",0],[1,199,1999,"metro_last_light_redux","15:59","",0]]],
-[289070,"Sid Meier’s Civilization VI","Strategy","sid-meiers-civilization-vi",[0,"2019-08-21",[508,399,300,505,509,229]],[[0,599,5999,"289070/","15:59","",0],[3,229,5999,"5698/Sid-Meiers-Civilization-VI/","16:02","",1]]],
-[292030,"The Witcher 3: Wild Hunt — Remastered","RPG",null,null,[[0,1999,4999,"292030/","15:59","",0]]],
-[294100,"RimWorld","Strategy","rimworld",[2414,"2024-07-01",[2554,2554,2484,2554,2799,2449]],[[0,2799,3499,"294100/","15:59","",0],[1,2799,3499,"rimworld","15:59","",0]]],
-[322330,"Don't Starve Together","Adventure","don-t-starve-together",[149,"2023-04-27",[149,149,469,509,509,509]],[[0,1499,1499,"322330/","15:59","",0],[3,1099,1499,"14108/Dont-Starve-Together/","16:02","",1]]],
-[322500,"SUPERHOT","Action","superhot",[0,"2019-12-21",[595,595,596,633,612,608]],[[0,749,2499,"322500/","15:59","",0],[1,749,2499,"superhot","15:59","",0]]],
-[335300,"DARK SOULS II: Scholar of the First Sin","RPG","dark-souls-ii-scholar-of-the-first-sin",[699,"2018-03-20",[2599,1536,1536,1756,1756,1695]],[[0,1999,3999,"335300/","15:59","",0]]],
-[374320,"DARK SOULS III","RPG","dark-souls-iii",[599,"2017-04-28",[3999,3999,3999,2665,2665,2545]],[[0,2999,5999,"374320/","15:59","",0]]],
-[377160,"Fallout 4","RPG","fallout-4",[423,"2021-10-12",[688,688,688,688,499,439]],[[0,499,1999,"377160/","15:59","",0]]],
-[379720,"DOOM","Action","doom",[199,"2025-03-13",[344,344,344,359,344,344]],[[0,399,1999,"379720/","15:59","",0]]],
-[387290,"Ori and the Blind Forest: Definitive Edition","Platformer","ori-and-the-blind-forest-definitive-edition",[248,"2023-11-25",[399,399,499,499,499,349]],[[0,499,1999,"387290/","15:59","",0],[3,349,1999,"5828/Ori-and-the-Blind-Forest-Definitive-Edition/","16:02","2026-12-02T08:00Z",1]]],
-[397540,"Borderlands 3","RPG","borderlands-3",[0,"2022-05-19",[508,508,509,505,509,505]],[[0,1199,7999,"397540/","15:59","",0]]],
-[403640,"Dishonored 2","Action","dishonored-2",[0,"2016-12-23",[284,516,516,539,516,524]],[[0,599,2999,"403640/","15:59","",0],[1,599,2999,"dishonored_2","15:59","",0]]],
-[412020,"Metro Exodus","Action","metro-exodus",[0,"2018-01-05",[299,299,374,299,299,249]],[[0,299,2999,"412020/","15:59","",0],[1,299,2999,"metro_exodus","15:59","",0]]],
-[460790,"Bayonetta","Action","bayonetta",[375,"2022-10-06",[536,545,537,535,535,506]],[[0,599,1999,"460790/","15:59","",0],[3,599,1999,"7118/Bayonetta/","16:02","2026-12-03T17:00Z",1]]],
-[477160,"Human Fall Flat","Puzzle","human-fall-flat",[185,"2026-04-10",[472,472,456,456,465,435]],[[0,1999,1999,"477160/","15:59","",0],[3,579,1999,"8055/Human-Fall-Flat/","16:02","2026-12-03T17:00Z",1]]],
-[480490,"Prey","Action","prey",[0,"2021-12-25",[516,516,516,516,516,524]],[[0,799,3999,"480490/","15:59","",0],[1,599,2999,"prey","15:59","",0]]],
-[489830,"The Elder Scrolls V: Skyrim Special Edition","RPG","the-elder-scrolls-v-skyrim-special-edition",[399,"2025-01-16",[860,860,860,860,399,688]],[[0,1649,4999,"489830/","15:59","",0],[1,799,3999,"the_elder_scrolls_v_skyrim_special_edition","15:59","",0]]],
-[504230,"Celeste","Platformer","celeste",[0,"2019-08-29",[499,499,499,499,499,499]],[[0,499,1999,"504230/","15:59","",0]]],
-[508440,"Totally Accurate Battle Simulator","Strategy","totally-accurate-battle-simulator",[0,"2019-12-25",[555,399,539,542,538,537]],[[0,679,1999,"508440/","15:59","",0]]],
-[524220,"NieR:Automata Game of the YoRHa Edition","RPG","nier-automata-game-of-the-yorha-edition",[1399,"2025-08-07",[1599,1599,1599,1599,1599,1599]],[[0,1599,3999,"524220/","15:59","",0]]],
-[570940,"DARK SOULS: REMASTERED","RPG","dark-souls-remastered",[1298,"2020-04-17",[2999,3395,3395,1759,1759,1695]],[[0,1999,3999,"570940/","15:59","",0],[3,1989,3999,"9049/DARK-SOULS-Remastered/","16:02","2026-12-07T17:00Z",1]]],
-[582010,"Monster Hunter: World","RPG","monster-hunter-world",[640,"2026-04-23",[655,655,663,659,659,655]],[[0,2999,2999,"582010/","15:59","",0],[3,779,2999,"11204/MONSTER-HUNTER-WORLD/","16:02","2026-12-03T17:00Z",1]]],
-[588650,"Dead Cells","Action","dead-cells",[913,"2023-12-25",[1115,1115,1115,1229,1116,999]],[[0,2499,2499,"588650/","15:59","",0],[1,2499,2499,"dead_cells","15:59","",0],[3,2299,2499,"7220/Dead-Cells/","16:02","",1]]],
-[632360,"Risk of Rain 2","Action","risk-of-rain-2",[499,"2026-01-29",[708,708,710,712,702,676]],[[0,824,2499,"632360/","15:59","",0]]],
-[632470,"Disco Elysium - The Final Cut","RPG","disco-elysium-the-final-cut",[0,"2025-12-25",[399,399,844,785,788,785]],[[0,999,3999,"632470/","15:59","",0],[1,999,3999,"disco_elysium","15:59","",0]]],
-[675010,"MudRunner","Simulation","mudrunner",[0,"2020-11-26",[359,356,356,355,355,345]],[[0,399,1999,"675010/","15:59","",0],[3,399,1999,"7734/MudRunner/","16:02","2026-12-03T17:00Z",1]]],
-[683320,"GRIS","Platformer","gris",[149,"2024-10-08",[299,299,299,299,299,299]],[[0,299,1499,"683320/","15:59","",0],[1,299,1499,"gris","16:00","",0]]],
-[753640,"Outer Wilds","Adventure","outer-wilds",[975,"2026-10-31",[1175,1175,1184,1184,975,975]],[[0,1249,2499,"753640/","15:59","",0],[3,1199,2499,"13148/Outer-Wilds/","16:02","2026-11-30T00:00Z",1]]],
-[757320,"Atomicrops","Action","atomicrops",[196,"2024-11-23",[248,258,199,199,199,241]],[[0,299,1499,"757320/","15:59","",0],[1,299,1499,"atomicrops","16:00","",0],[3,299,1499,"12011/Atomicrops/","16:02","2026-12-03T17:00Z",1]]],
-[782330,"DOOM Eternal","Action","doom-eternal",[399,"2025-09-29",[884,884,884,899,989,869]],[[0,989,2999,"782330/","15:59","",0],[1,989,2999,"doom_eternal","16:00","",0]]],
-[837470,"Untitled Goose Game","Puzzle","untitled-goose-game",[0,"2019-07-19",[799,799,699,799,799,799]],[[0,799,1999,"837470/","15:59","",0]]],
-[921570,"OCTOPATH TRAVELER","RPG","octopath-traveler",[1799,"2026-04-23",[1799,1799,1799,1799,1799,1799]],[[0,1799,5999,"921570/","15:59","",0],[1,5999,5999,"octopath_traveler","16:00","",0]]],
-[952060,"Resident Evil 3","Horror","resident-evil-3-2020",[359,"2026-04-02",[675,675,680,676,676,675]],[[0,3999,3999,"952060/","15:59","",0],[3,799,3999,"11271/RESIDENT-EVIL-3/","16:02","2026-12-03T17:00Z",1]]],
-[976730,"Halo: The Master Chief Collection","Action","halo-the-master-chief-collection",[999,"2023-06-06",[null,null,null,null,999,999]],[[0,999,3999,"976730/","15:59","",0]]],
-[1040200,"Crime Scene Cleaner","Simulation","crime-scene-cleaner",[1499,"2025-03-13",[2189,2189,1949,2999,1949,1949]],[[0,2099,2999,"1040200/","15:59","",0]]],
-[1046790,"Eternal Threads","Puzzle","eternal-threads",[0,"2023-10-19",[341,341,341,344,341,323]],[[0,1999,1999,"1046790/","16:03","",0],[2,399,1999,"eternal-threads-197169","15:59","2026-12-01T15:00:00.000Z",0]]],
-[1057090,"Ori and the Will of the Wisps","Platformer","ori-and-the-will-of-the-wisps",[299,"2026-09-24",[749,749,989,299,299,749]],[[0,749,2999,"1057090/","15:59","",0]]],
-[1061910,"Metal: Hellsinger","Action","metal-hellsinger",[450,"2026-04-28",[719,719,929,734,729,699]],[[0,899,2999,"1061910/","15:59","",0]]],
-[1086940,"Baldur's Gate 3","RPG","baldurs-gate-3",[4199,"2026-07-30",[4499,4199,4199,4199,4199,4199]],[[0,4199,5999,"1086940/","15:59","",0],[1,5999,5999,"baldurs_gate_iii","16:00","",0]]],
-[1089980,"The Henry Stickmin Collection","Adventure","the-henry-stickmin-collection",[599,"2024-10-24",[599,599,599,1499,599,599]],[[0,599,1499,"1089980/","15:59","",0]]],
-[1091500,"Cyberpunk 2077","RPG","cyberpunk-2077",[1799,"2026-06-17",[1799,1799,1799,1799,1799,1799]],[[0,1799,5999,"1091500/","15:59","",0],[1,1799,5999,"cyberpunk_2077","16:00","",0]]],
-[1092790,"Inscryption","Strategy","inscryption",[599,"2025-12-08",[599,799,599,799,799,799]],[[0,1999,1999,"1092790/","15:59","",0],[1,799,1999,"inscryption","16:00","",0]]],
-[1113560,"NieR Replicant ver.1.22474487139...","RPG","nier-replicant-ver-1-22474487139",[2099,"2025-08-07",[2399,2399,2399,2399,2399,2399]],[[0,2399,5999,"1113560/","15:59","",0]]],
-[1139900,"Ghostrunner","Action","ghostrunner",[0,"2021-08-02",[589,589,591,591,590,589]],[[0,749,2999,"1139900/","15:59","",0],[1,749,2999,"ghostrunner","16:00","",0],[3,698,2999,"12012/Ghostrunner/","16:02","2026-12-03T17:00Z",1]]],
-[1145350,"Hades II","Action","hades-ii",[2099,"2026-06-25",[2099,2099,null,2099,2099,2099]],[[0,2099,2999,"1145350/","15:59","",0]]],
-[1145360,"Hades","Action","hades",[624,"2025-09-17",[624,749,2499,624,624,624]],[[0,624,2499,"1145360/","15:59","",0]]],
-[1172380,"STAR WARS Jedi: Fallen Order","Action","star-wars-jedi-fallen-order",[319,"2026-01-27",[399,399,799,799,799,799]],[[0,799,3999,"1172380/","15:59","",0]]],
-[1172620,"Sea of Thieves: 2026 Edition","Adventure",null,null,[[0,1399,3999,"1172620/","15:59","",0]]],
-[1174180,"Red Dead Redemption 2","Adventure","red-dead-redemption-2",[1200,"2026-11-21",[1346,1320,1316,1350,1346,1200]],[[0,1499,5999,"1174180/","15:59","",0]]],
-[1196590,"Resident Evil Village","Horror","resident-evil-village",[679,"2023-12-21",[850,846,850,846,846,846]],[[0,3999,3999,"1196590/","15:59","",0],[3,989,3999,"12303/Resident-Evil-Village/","16:02","2026-12-03T17:00Z",1]]],
-[1222140,"Detroit: Become Human","Adventure","detroit-become-human",[364,"2025-12-24",[399,399,660,639,399,399]],[[0,399,3999,"1222140/","15:59","",0],[3,3599,3999,"12173/Detroit-Become-Human/","16:02","",1]]],
-[1235140,"Yakuza: Like a Dragon","RPG","yakuza-like-a-dragon",[360,"2024-07-26",[716,732,716,715,715,591]],[[0,699,1999,"1235140/","15:59","",0]]],
-[1237970,"Titanfall 2: Ultimate Edition","Action","titanfall-2-ultimate-edition",[299,"2020-04-28",[449,449,449,449,449,449]],[[0,449,2999,"1237970/","15:59","",0]]],
-[1238060,"Dead Space 3","Horror","dead-space-3",[399,"2023-10-26",[399,399,399,399,399,399]],[[0,399,1999,"1238060/","15:59","",0]]],
-[1245620,"ELDEN RING","RPG","elden-ring",[2995,"2025-07-01",[5159,3841,3841,5159,5289,5269]],[[0,5999,5999,"1245620/","15:59","",0],[3,5799,5999,"13045/ELDEN-RING/","16:02","",1]]],
-[1250410,"Microsoft Flight Simulator (2020) 40th Anniversary Edition","Simulation","microsoft-flight-simulator-2020-40th-anniversary-edition",[1739,"2026-11-27",[2099,1859,1859,2099,1919,1739]],[[0,2099,5999,"1250410/","15:59","",0]]],
-[1282730,"Loop Hero","Strategy","loop-hero",[0,"2021-12-20",[299,299,299,299,299,299]],[[0,299,1499,"1282730/","15:59","",0],[1,375,1499,"loop_hero","16:00","",0]]],
-[1302050,"Milky Way Prince – The Vampire Star","Adventure","milky-way-prince-the-vampire-star",[179,"2026-06-25",[179,179,224,224,194,224]],[[0,1499,1499,"1302050/","15:59","",0],[1,375,1499,"milky_way_prince_the_vampire_star","16:00","",0]]],
-[1307580,"TOEM: A Photo Adventure","Puzzle","toem-a-photo-adventure",[0,"2024-09-19",[199,199,199,175,160,159]],[[0,199,1999,"1307580/","15:59","",0]]],
-[1388590,"Yakuza 6: The Song of Life","Action","yakuza-6-the-song-of-life",[399,"2023-01-03",[896,915,896,895,895,846]],[[0,999,1999,"1388590/","15:59","",0]]],
-[1446780,"MONSTER HUNTER RISE","RPG","monster-hunter-rise",[340,"2026-10-23",[356,356,680,676,340,340]],[[0,3999,3999,"1446780/","15:59","",0],[3,799,3999,"13231/MONSTER-HUNTER-RISE/","16:02","2026-12-03T17:00Z",1]]],
-[1533420,"Neon White","Action","neon-white",[745,"2026-11-27",[770,774,774,790,775,745]],[[0,999,2499,"1533420/","15:59","",0],[3,989,2499,"13516/Neon-White/","16:02","2026-11-30T00:00Z",1]]],
-[1593500,"God of War","Adventure","god-of-war",[683,"2023-11-25",[1795,1795,2399,1999,1795,1795]],[[0,1999,4999,"1593500/","15:59","",0],[1,1999,4999,"god_of_war","16:00","",0],[3,1839,4999,"13233/God-of-War/","16:02","2026-12-01T16:00Z",1]]],
-[1607680,"Bread & Fred","Platformer","bread-and-fred",[0,"2026-11-26",[674,674,674,674,599,0]],[[0,1499,1499,"1607680/","15:59","",0],[1,599,1499,"bread_fred","16:00","",0],[2,0,1499,"bread-and-fred-1db362","15:59","2026-12-03T16:00:00.000Z",0]]],
-[1637320,"Dome Keeper","Action","dome-keeper",[374,"2026-10-23",[535,535,535,539,374,374]],[[0,449,1799,"1637320/","15:59","",0],[1,449,1799,"dome_keeper","16:00","",0],[3,539,1799,"18963/Dome-Keeper/","16:02","2026-12-03T17:00Z",1]]],
-[1716740,"Starfield","RPG","starfield",[2199,"2026-11-23",[3519,3439,3439,2999,2579,2199]],[[0,2499,4999,"1716740/","15:59","",0]]],
-[1774580,"STAR WARS Jedi: Survivor","Action","star-wars-jedi-survivor",[699,"2026-02-09",[1049,1049,1049,1049,1049,1049]],[[0,1049,6999,"1774580/","15:59","",0]]],
-[1817070,"Marvel’s Spider-Man Remastered","Action","marvels-spider-man-remastered",[1037,"2023-11-25",[2132,2155,2155,2399,2159,2155]],[[0,2399,5999,"1817070/","15:59","",0],[3,5549,5999,"13662/Marvels-Spider-Man-Remastered/","16:02","",1]]],
-[1850570,"DEATH STRANDING DIRECTOR'S CUT","Adventure","death-stranding-directors-cut",[0,"2022-12-25",[1094,999,1106,791,791,789]],[[0,999,3999,"1850570/","15:59","",0],[3,899,3999,"13342/Death-Stranding-Directors-Cut/","16:02","2026-12-03T17:00Z",1]]],
-[1888930,"The Last of Us Part I","Adventure","the-last-of-us-part-i",[2294,"2024-12-19",[2695,2695,2999,2665,2665,2685]],[[0,2999,5999,"1888930/","15:59","",0],[3,2689,5999,"14168/The-Last-of-Us-Part-I/","16:02","2026-12-01T16:00Z",1]]],
-[1931770,"Chants of Sennaar","Puzzle","chants-of-sennaar",[948,"2026-07-31",[952,948,952,995,952,948]],[[0,999,1999,"1931770/","15:59","",0],[1,999,1999,"chants_of_sennaar","16:00","",0],[3,1099,1999,"14639/Chants-of-Sennaar/","16:02","2026-12-03T17:00Z",1]]],
-[2060130,"Return to Monkey Island","Adventure","return-to-monkey-island",[624,"2026-10-01",[749,749,749,749,624,624]],[[0,624,2499,"2060130/","15:59","",0],[1,625,2499,"return_to_monkey_island","16:00","",0]]],
-[2144740,"Ghostrunner 2","Action","ghostrunner-2",[0,"2024-12-26",[632,633,630,630,631,629]],[[0,799,3999,"2144740/","15:59","",0],[1,799,3999,"ghostrunner_2","16:00","",0],[3,739,3999,"14516/Ghostrunner-2/","16:02","2026-12-03T17:00Z",1]]],
-[2215430,"Ghost of Tsushima DIRECTOR'S CUT","Action","ghost-of-tsushima-directors-cut",[2685,"2026-11-23",[3171,3171,3499,3599,3238,2685]],[[0,2999,5999,"2215430/","15:59","",0],[3,2689,5999,"15090/Ghost-of-Tsushima-DIRECTORS-CUT/","16:02","2026-12-01T16:00Z",1]]],
-[2246340,"Monster Hunter Wilds","RPG","monster-hunter-wilds",[1660,"2026-08-24",[2449,2495,1660,1679,2549,2479]],[[0,3999,3999,"2246340/","15:59","",0],[3,2799,3999,"15659/Monster-Hunter-Wilds/","16:02","2026-12-03T17:00Z",1]]],
-[2290000,"TerraScape","Strategy","terrascape",[0,"2026-10-08",[749,749,749,1349,0,749]],[[0,749,1499,"2290000/","16:03","",0],[1,1499,1499,"terrascape","16:03","",0],[2,1189,1699,"terrascape-2b12b1","15:59","2026-12-21T16:00:00.000Z",0]]],
-[2379780,"Balatro","Strategy","balatro",[1004,"2026-11-23",[1045,1015,1134,1134,1075,1004]],[[0,1499,1499,"2379780/","15:59","",0],[3,1199,1499,"14911/Balatro/","16:02","2026-11-30T00:00Z",1]]],
-[2420110,"Horizon Forbidden West Complete Edition","RPG","horizon-forbidden-west-complete-edition",[2628,"2026-06-25",[2628,2628,3499,2995,2695,2695]],[[0,2999,5999,"2420110/","15:59","",0],[3,2889,5999,"14968/Horizon-Forbidden-West-Complete-Edition/","16:02","2026-12-01T16:00Z",1]]],
-[2531310,"The Last of Us Part II Remastered","Adventure","the-last-of-us-part-ii-remastered",[2895,"2026-09-28",[3523,3523,3799,2895,2895,2945]],[[0,3349,4999,"2531310/","15:59","",0],[3,2999,4999,"19030/The-Last-of-Us-Part-II-Remastered/","16:02","2026-12-01T16:00Z",1]]],
-[2651280,"Marvel's Spider-Man 2","Action","marvels-spider-man-2",[3535,"2026-03-25",[3613,3613,3613,4019,3616,3613]],[[0,4019,5999,"2651280/","15:59","",0],[3,3669,5999,"15776/Marvels-Spider-Man-2/","16:02","2026-12-01T16:00Z",1]]],
-[2680010,"The First Berserker: Khazan","RPG","the-first-berserker-khazan",[3095,"2026-04-29",[3166,3166,3166,3166,3151,3163]],[[0,3599,5999,"2680010/","15:59","",0]]],
-[2947440,"SILENT HILL f","Horror","silent-hill-f",[1959,"2026-11-17",[2659,2799,2976,2800,2659,1959]],[[0,1959,6999,"2947440/","15:59","",0],[1,1959,6999,"silent_hill_f","16:00","",0],[3,2729,6999,"16205/SILENT-HILL-f/","16:02","2026-12-03T17:00Z",1]]],
-[3240220,"Grand Theft Auto V Enhanced","Action","grand-theft-auto-v-enhanced",[880,"2019-06-14",[1346,1320,1320,1350,1350,1200]],[[0,1979,4499,"3240220/","15:59","",0]]],
-[3321460,"Crimson Desert Enhanced","Action",null,null,[[0,5599,6999,"3321460/","15:59","",0]]],
-[3751260,"The Blood of Dawnwalker","RPG","the-blood-of-dawnwalker",[4755,"2026-11-23",[5879,5949,5949,6147,6147,4755]],[[0,5599,6999,"3751260/","15:59","",0],[1,5599,6999,"the_blood_of_dawnwalker","16:00","",0]]],
-[3768760,"007 First Light","Action","007-first-light",[3499,"2026-11-23",[6085,6085,6085,4374,4199,3499]],[[0,3499,6999,"3768760/","15:59","",0]]],
-[4078430,"STAR WARS: Galactic Racer","Racing","star-wars-galactic-racer",[3929,"2026-11-26",[5329,5329,5329,5329,4795,3929]],[[0,4799,5999,"4078430/","15:59","",0]]]
-];
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const shops = ["Steam", "GOG", "Epic", "WinGameStore"];
+const trackedMonths = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+const utcDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+const utcTime = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC",
+});
+
+function money(cents) {
+  return usd.format(cents / 100);
+}
+
+function salePrice(offer) {
+  return offer.price === 0 ? "Free" : money(offer.price);
+}
+
+function percentOff(offer) {
+  return Math.round(100 * (offer.base - offer.price) / offer.base);
+}
+
+function checkedAt(value) {
+  return utcTime.format(new Date(value)) + " UTC";
+}
+
+function quoteFor(game, store) {
+  if (store) return game.offers.find(offer => offer.store === store);
+  return game.offers.reduce((best, offer) => offer.price < best.price ? offer : best);
+}
+
+function priceVerdict(game, offer) {
+  const history = game.history;
+  if (offer.price === offer.base) {
+    return { label: "Full-price quote", note: "The seller lists the same current and regular price.", tone: "neutral" };
+  }
+  if (offer.price === 0) {
+    const note = offer.until ? `Claim window ends ${checkedAt(offer.until)}.` : `Save ${money(offer.base)} at ${offer.store}.`;
+    return { label: "Free to claim", note, tone: "low" };
+  }
+  if (!history) {
+    return { label: "Store markdown", note: `Save ${money(offer.base - offer.price)} against this seller’s regular price.`, tone: "neutral" };
+  }
+  if (offer.price === history.low) {
+    return { label: "Matches tracked low", note: `${money(history.low)} recorded ${utcDate.format(new Date(history.date))}.`, tone: "low" };
+  }
+  if (history.low === 0) {
+    return { label: "Previously free", note: `US tracker recorded $0 on ${utcDate.format(new Date(history.date))}.`, tone: "watch" };
+  }
+  const gap = offer.price - history.low;
+  if (gap < 0) {
+    return { label: "Below tracked low", note: `${money(-gap)} below the tracker’s US snapshot.`, tone: "low" };
+  }
+  return {
+    label: gap * 10 <= history.low ? "Near tracked low" : "Has been cheaper",
+    note: `${money(gap)} above the ${money(history.low)} tracked low.`,
+    tone: gap * 10 <= history.low ? "near" : "watch",
+  };
+}
+
+// Dropframe's original landscape plates are editorial illustrations.
+const platesByGame = new Map([
+  [1091500, "afterglow"], [1607680, "tether"], [1145360, "underworld"], [1145350, "embers"],
+  [1222140, "viaduct"], [289070, "copper"], [2947440, "night-ward"], [3480, "bumpers"],
+  [264710, "fjord"], [753640, "orbital"], [1174180, "red-mesa"],
+  [17470, "drift"], [4078430, "flypast"], [1172620, "cutter"], [22380, "red-mesa"],
+  [2215430, "woodland"], [1931770, "clocktower"], [504230, "alpine"], [1250410, "flypast"],
+]);
+const platesByCategory = {
+  Action: ["afterglow", "flypast", "viaduct"], RPG: ["copper", "woodland", "red-mesa"],
+  Adventure: ["cutter", "fjord", "orbital"], Platformer: ["alpine", "tether"],
+  Horror: ["night-ward", "snowline"], Strategy: ["clocktower", "copper"],
+  Simulation: ["drift", "woodland"], Puzzle: ["moonrise", "bumpers"], Casual: ["bumpers"], Racing: ["flypast"],
+};
+
+function landscape(game) {
+  const group = platesByCategory[game.category] || ["moonrise"];
+  return `art/${platesByGame.get(game.id) || group[game.id % group.length]}.png`;
+}
+
+function element(tag, classes, text) {
+  const node = document.createElement(tag);
+  if (classes) node.className = classes;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function externalLink(text, url, classes) {
+  const link = element("a", classes, text);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function timeElement(value) {
+  const time = element("time", "", `Checked ${checkedAt(value)}`);
+  time.dateTime = value;
+  return time;
+}
+
+function priceLine(offer) {
+  const line = element("div", "price-line");
+  line.append(element("strong", "current", salePrice(offer)));
+  if (offer.price < offer.base) {
+    const usual = element("s", "", money(offer.base));
+    usual.setAttribute("aria-label", `Regular price ${money(offer.base)} at ${offer.store}`);
+    line.append(usual, element("span", "discount", `−${percentOff(offer)}%`));
+  } else {
+    line.append(element("span", "regular", "Regular price"));
+  }
+  return line;
+}
