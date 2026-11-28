@@ -1,5 +1,11 @@
 # Dropframe
 
+[![Black Friday deal finder bounty](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+[![Dropframe live rank](https://make.fun/badge/black-friday-deal-finder-01/Aldii24/friday-entry/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+[![Dropframe live reward](https://make.fun/badge/black-friday-deal-finder-01/Aldii24/friday-entry/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+
+Built for the [Black Friday deal finder bounty on make.fun](https://make.fun/bounty/black-friday-deal-finder-01).
+
 A Black Friday price index for PC games in the US. The November 28, 2026 edition contains 110 games, 161 discounted offers and 22 regular-price comparisons across Steam, GOG, Epic Games Store and WinGameStore. Each offer links to its store and shows the time it was checked.
 
 Open [the site](app/index.html) in a browser. Search by title, store or genre, combine filters, inspect a game's price report and bookmark games on the device. The app works offline. An internet connection is needed to visit an external store or historical source.
